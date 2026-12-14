@@ -1,8 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="모모씨네 사과농사 한 판 — 3분 사과농사 게임">
-</head><body>
-<title>사과농사 한 판</title>
+</head><body><title>사과농사 한 판</title>
 <meta name="claude:search" content="모모씨네 팝업 부스용 사과 농사 미니게임. 품종을 고르고 비료 주기·적과 러시·돌려 따기 미니게임과 봄서리·서리꾼 선택을 지나 약 3분 만에 점수를 받는다. 도트 그래픽, 라벨 스타일 화면, 점수 코드와 점수판 올리기.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -199,6 +198,7 @@ summary{cursor:pointer;color:var(--mute)}
 #panel>.dlg{margin-top:18px!important}
 #panel>.logo+*{margin-top:10px!important}
 .submit{gap:8px}.stack{gap:10px}.opts{gap:10px}
+.hint.legend{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;color:var(--ink)}.hint.legend .lg{display:flex;align-items:center;gap:6px;font-family:'G11B',monospace;white-space:nowrap}.hint.legend i{display:inline-block;width:14px;height:14px;border:2px solid var(--ink)}
 .codeline{text-align:center;color:var(--mute);font-size:13px;margin:8px 0 12px}
 .rc{background:#fff;border:3px solid var(--ink);padding:6px 12px;margin-bottom:12px;font-variant-numeric:tabular-nums}
 .rl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding:4px 0;border-bottom:1px dashed #d9c9a2;animation:pop .35s steps(3) both}
@@ -255,7 +255,7 @@ body.mini{overscroll-behavior:none}
       <canvas id="scene" width="256" height="144" aria-label="모모씨네 과원 장면"></canvas>
       <div id="card"><b></b><span></span></div>
       <button id="snd" type="button">♪ 소리 켬</button>
-    <div id="calc" hidden><span class="ce"><i>사과</i><b id="cY">0</b></span><span class="ce"><i>단가</i><b id="cP">0</b></span><span class="ce tot"><i>예상 점수</i><b id="cT">0</b></span></div>
+    <div id="calc" hidden><span class="ce"><i>예상 수확량</i><b id="cY">0</b></span><span class="ce"><i>단가</i><b id="cP">0</b></span><span class="ce tot"><i>예상 점수</i><b id="cT">0</b></span></div>
     </div>
     <section id="panel" class="card" aria-live="polite"></section>
   </div>
@@ -591,7 +591,7 @@ const story=(img,text)=>`<div class="story">${img?`<img src="${IMG[img]}" alt="�
 const due=()=>{const v=VAR[G.v];return(G.done.w1?0:v.cost[1])+(G.done.w3?0:v.cost[2]+v.cost[3])};
 const spare=()=>G.bal-due();
 const budget=()=>{const d=due(),sp=spare();return`<div class="budget"><span>통장 <b>${man(G.bal)}</b></span><span>앞으로 낼 작업비 <b>약 ${man(d)}</b></span><span class="${sp<1e6?'low':''}">쓸 수 있는 돈 <b>${man(sp)}</b></span><small>수확 인건비는 일손 사정에 따라 −10~+15% 달라져요</small></div>`};
-const opt=(v,title,money,eff,cls='dn')=>{const risk=money>G.bal?'통장이 바로 바닥나요 → 파산':money>spare()?'나중에 작업비가 모자라요 → 파산':'';
+const opt=(v,title,money,eff,cls='dn')=>{const risk=money>G.bal?'통장이 바로 바닥나요 → 파산':money>spare()?'나중에 작업비가 모자랄 거예요 → 파산':'';
  return`<button class="btn opt ${risk?'risk':''}" data-a="dec" data-v="${v}"><b>${title}</b><span class="oc">${money?'💰 '+man(money):'💰 돈 안 듦'}</span><span class="oe ${cls}">${eff}</span>${risk?`<span class="warn">⚠ ${risk}</span>`:''}</button>`};
 function goBroke(st){G.broke=true;G.brokeAt=st.m;G.final=0;G.screen='result';sfx('sad');render()}
 const nextBtn=(t='다음')=>`<button class="btn go" data-a="next" style="width:100%">${t}</button>`;
@@ -636,8 +636,9 @@ const STEPS=[
 function begin(){const v=VAR[G.v];G.bal=C.start;G.y=v.kg;G.price=v.price;G.dec={};G.done={};G.hand={fert:0,thin:0,harv:0};G.t0=Date.now();G.final=null;SC.fruit=v.col;SC.treeFilter='';G.tint='';Object.assign(shown,{y:G.y,p:G.price,b:G.bal});calc(true);G.screen='step';G.si=0;G.phase=0;lastCard='';render()}
 function next(){G.si++;G.phase=0;MG=null;if(G.si>=STEPS.length){G.final=score();G.screen='result'}render()}
 function once(k,fn){if(!G.done[k]){G.done[k]=1;fn()}}
-const rngTxt=(lo,hi)=>hi<.01?'사과 피해 거의 없음':`사과 −${Math.round(lo*100)}~${Math.round(hi*100)}%`;
-const SEV=(arr,x)=>rngTxt(arr[0]*x,arr[arr.length-1]*x);
+const r50=k=>Math.round(k/50)*50;
+const SEV=(arr,x)=>{const lo=r50(G.y*arr[0]*x),hi=r50(G.y*arr[arr.length-1]*x);return hi<50?'수확량 변동 거의 없음':`수확량 약 ${lo?fmt(lo)+'~':''}${fmt(hi)}kg 감소`};
+const lossKg=k=>k?`수확량 ${fmt(k)}kg 감소`:'수확량 변동 없음';
 function rStep(){const st=STEPS[G.si],v=VAR[G.v];setHud(st.m,st.s);if(st.sub)card(st.s,st.m+' · '+st.sub);
  if(st.id=='pest')once('w1',()=>{spend(-v.cost[1]);calc()});if(st.id=='harvest')once('w3',()=>{G.labor=C.laborVar[0]+Math.random()*(C.laborVar[1]-C.laborVar[0]);G.laborC=Math.round((v.cost[2]+v.cost[3])*G.labor/10000)*10000;spend(-G.laborC);calc()});
  if(G.bal<0)return goBroke(st);
@@ -649,30 +650,30 @@ function rStep(){const st=STEPS[G.si],v=VAR[G.v];setHud(st.m,st.s);if(st.sub)car
   body=rc([['봄 작업비',`−${man(v.cost[0])}`,'dn']])+nextBtn('비료 주러 가기')}
  else if(st.id=='frost'){fx='frost';who='chunja';
   if(G.phase==0){txt='사과꽃이 활짝 폈는데… 오늘 밤 영하래요! 얼마나 추울지는 아무도 몰라요.';
-   body=`${budget()}<p class="hint">지금 사과 ${fmt(G.y)}kg · 서리는 약하게 올 수도, 세게 올 수도 있어요</p><div class="opts">${opt('burn','가지 태우기 (연소법)',C.burnC,SEV(C.frostSev,C.burnX))}${opt('mist','물 뿌리기 (미세살수)',C.mistC,SEV(C.frostSev,C.mistX))}${opt('none','그냥 둔다',0,SEV(C.frostSev,1)+' (운)','gm')}</div>`}
+   body=`${budget()}<p class="hint">지금 예상 수확량 ${fmt(G.y)}kg · 서리는 약하게 올 수도, 세게 올 수도 있어요</p><div class="opts">${opt('burn','가지 태우기 (연소법)',C.burnC,SEV(C.frostSev,C.burnX))}${opt('mist','물 뿌리기 (미세살수)',C.mistC,SEV(C.frostSev,C.mistX))}${opt('none','그냥 둔다',0,SEV(C.frostSev,1)+' (운)','gm')}</div>`}
   else{const c=d.frost,lv=d.frostLv;o.fires=c=='burn';o.mist=c=='mist';who=c=='none'&&lv>0?'chunja':'ssam';
    txt=c=='none'?['다행히 서리가 약했어요. 피해가 크지 않아요!','꽃이 꽤 얼었어요. 사과가 눈에 띄게 줄겠어요.','좋은 꽃이 다 얼어 버렸어요… 올해 사과가 확 줄겠어요.'][lv]
-    :c=='burn'?['서리가 약해서 연기로 충분히 막았어요!','연기 덕에 꽃을 꽤 지켰어요.','서리가 너무 세서, 연기로도 일부는 얼었어요.'][lv]
+    :c=='burn'?['서리가 약해서 열기로 충분히 막았어요!','열기 덕에 꽃을 꽤 지켰어요.','서리가 너무 세서, 열기로도 일부는 얼었어요.'][lv]
     :['서리가 약했네요… 물 뿌린 비용이 좀 아까워요.','물이 얼면서 내는 열로 꽃을 지켰어요!','엄청 센 서리였는데 꽃을 거의 다 지켰어요!'][lv];
-   body=rc([['서리 피해',d.frostKg?`−${fmt(d.frostKg)}kg (${pct(d.frostF)})`:'0kg',d.frostKg?'dn':'up'],c!='none'?['통장',`−${man(c=='burn'?C.burnC:C.mistC)}`,'dn']:null])+story('orchard','서리 예보가 있는 밤엔 새벽에 과원을 돌며 가지를 태우거나 물을 뿌렸어요.')+nextBtn()}}
+   body=rc([['서리 피해',lossKg(d.frostKg),d.frostKg?'dn':'up'],c!='none'?['통장',`−${man(c=='burn'?C.burnC:C.mistC)}`,'dn']:null])+story('orchard','서리 예보가 있는 밤엔 새벽에 과원을 돌며 가지를 태우거나 물을 뿌렸어요.')+nextBtn()}}
  else if(st.id=='pest'){who='ssam';once('w1',()=>{spend(-v.cost[1]);calc()});
-  if(G.phase==0){txt='장마가 길더니 갈색무늬병이 돌기 시작했대요! 비가 언제 그칠지 몰라요.';
-   fx='rain';body=rc([['여름 관리비',`−${man(v.cost[1])}`,'dn']])+`${budget()}<p class="hint">지금 사과 ${fmt(G.y)}kg · 비가 곧 그치면 병이 안 번질 수도 있어요</p><div class="opts">${opt('spray','약 치기 (방제)',C.sprayC,SEV(C.pestSev,C.sprayX))}${opt('eco','끈끈이·천적 (친환경)',C.ecoC,SEV(C.pestSev,C.ecoX))}${opt('none','그냥 둔다',0,SEV(C.pestSev,1)+' (운)','gm')}</div>`}
+  if(G.phase==0){txt='장마가 길더니 병충해가 돌기 시작했대요! 비가 언제 그칠지 몰라요.';
+   fx='rain';body=rc([['여름 관리비',`−${man(v.cost[1])}`,'dn']])+`${budget()}<p class="hint">지금 예상 수확량 ${fmt(G.y)}kg · 비가 곧 그치면 병충해가 안 번질 수도 있어요</p><div class="opts">${opt('spray','약 치기 (방제)',C.sprayC,SEV(C.pestSev,C.sprayX))}${opt('eco','끈끈이·천적 (친환경)',C.ecoC,SEV(C.pestSev,C.ecoX))}${opt('none','그냥 둔다',0,SEV(C.pestSev,1)+' (운)','gm')}</div>`}
   else{const c=d.pest,lv=d.pestLv;fx=c=='spray'?'sprayer':c=='eco'?'eco':lv==0?'clear':'blight';
-   txt=c=='none'?['다행히 비가 그쳐서 병이 번지지 않았어요!','병이 조금 번졌어요. 잎이 군데군데 상했어요.','병이 과원 전체로 번졌어요… 잎이 떨어지고 사과도 상했어요.'][lv]
-    :c=='spray'?['비가 금방 그쳤네요. 그래도 약을 쳐 둬서 마음은 편해요.','약을 제때 쳐서 병이 번지지 않았어요.','병이 엄청 셌는데 약 덕분에 거의 다 막았어요!'][lv]
-    :['비가 금방 그쳤어요. 천적들이 잘 지켜 줬어요.','천적과 끈끈이로 버텼어요. 잎이 조금 상했어요.','병이 세서 끈끈이로는 다 못 막았어요.'][lv];
+   txt=c=='none'?['다행히 비가 그쳐서 병충해가 번지지 않았어요!','병충해가 조금 번졌어요. 잎이 군데군데 상했어요.','병충해가 과원 전체로 번졌어요… 잎이 떨어지고 사과도 상했어요.'][lv]
+    :c=='spray'?['비가 금방 그쳤네요. 그래도 약을 쳐 둬서 마음은 편해요.','약을 제때 쳐서 병충해가 번지지 않았어요.','병충해가 엄청 셌는데 약 덕분에 거의 다 막았어요!'][lv]
+    :['비가 금방 그쳤어요. 천적들이 잘 지켜 줬어요.','천적과 끈끈이로 버텼어요. 잎이 조금 상했어요.','병충해가 세서 끈끈이로는 다 못 막았어요.'][lv];
    if(c=='none'&&lv==2)who='chunja';
-   body=rc([['병해 피해',d.pestKg?`−${fmt(d.pestKg)}kg (${pct(d.pestF)})`:'0kg',d.pestKg?'dn':'up'],c!='none'?['통장',`−${man(c=='spray'?C.sprayC:C.ecoC)}`,'dn']:null])+nextBtn()}}
+   body=rc([['병충해 피해',lossKg(d.pestKg),d.pestKg?'dn':'up'],c!='none'?['통장',`−${man(c=='spray'?C.sprayC:C.ecoC)}`,'dn']:null])+nextBtn()}}
  else if(st.id=='thief'){fx='thief';who='chunja';
   if(G.phase==0){txt='사과가 빨갛게 익었어요. 그런데 밤마다 수상한 발자국이… 서리꾼이에요!';
-   body=`${budget()}<div class="opts">${opt('cam','CCTV 설치',C.camC,'사과 지킴','up')}${opt('patrol','밤마다 순찰',0,'사과 −'+fmt(C.patrolKg)+'kg')}${opt('none','설마 우리 과원까지',0,'0 또는 −'+fmt(C.theftKg)+'kg (운)','gm')}</div>`}
+   body=`${budget()}<div class="opts">${opt('cam','CCTV 설치',C.camC,'수확량 그대로','up')}${opt('patrol','밤마다 순찰',0,'체력 저하로 수확량 '+fmt(C.patrolKg)+'kg 감소')}${opt('none','설마 우리 과원까지',0,'수확량 0 또는 '+fmt(C.theftKg)+'kg 감소 (운)','gm')}</div>`}
   else{const c=d.thief,hit=d.thiefKg>0&&c=='none';o.cam=c=='cam';o.patrol=c=='patrol';o.flee=c!='none';o.leave=hit;o.lv=hit?.55:1;
-   txt=c=='cam'?'CCTV 경보에 서리꾼이 그냥 돌아갔어요!':c=='patrol'?'순찰로 쫓아냈지만, 몇 상자는 이미 가져갔어요.':hit?'과원 한쪽이 텅 비었어요. 서리는 절도예요.':'휴, 올해는 무사히 지나갔어요!';
+   txt=c=='cam'?'CCTV 경보에 서리꾼이 그냥 돌아갔어요!':c=='patrol'?'밤마다 순찰했더니 너무 피곤해서 일을 못 했어요.':hit?'과원 한쪽이 텅 비었어요. 서리는 절도예요.':'휴, 올해는 무사히 지나갔어요!';
    if(c=='cam'||(c=='none'&&!hit))who='ssam';
-   body=rc([['도둑맞은 사과',d.thiefKg?'−'+fmt(d.thiefKg)+'kg':'0kg',d.thiefKg?'dn':'up'],c=='cam'?['통장',`−${man(C.camC)}`,'dn']:null])+story('harvest','한두 개쯤이라며 허락 없이 따 가는 일, 실제로도 있어요.')+nextBtn()}}
+   body=rc([[c=='patrol'?'피곤해서 못 한 일':'도둑맞은 사과',lossKg(d.thiefKg),d.thiefKg?'dn':'up'],c=='cam'?['통장',`−${man(C.camC)}`,'dn']:null])+story('harvest','한두 개쯤이라며 허락 없이 따 가는 일, 실제로도 있어요.')+nextBtn()}}
  else if(st.id=='typhoon'){who='ssam';const lose=x=>Math.round(G.y*C.typD*x);
-  if(G.phase==0){txt='태풍이 올라온대요! 다 익은 사과는 바람에 쉽게 떨어져요. 방풍망을 칠까요?';body=`<div class="opts">${opt('1','방풍망 급히 치기',C.netC,'사과 −'+fmt(lose(C.netX))+'kg')}${opt('0','그냥 둔다',0,'사과 −'+fmt(lose(1))+'kg')}</div>`}
+  if(G.phase==0){txt='태풍이 올라온대요! 다 익은 사과는 바람에 쉽게 떨어져요. 방풍망을 칠까요?';body=`<div class="opts">${opt('1','방풍망 급히 치기',C.netC,lossKg(lose(C.netX)))}${opt('0','그냥 둔다',0,lossKg(lose(1)))}</div>`}
   else{fx='storm';o.net=d.typhoon;txt=d.typhoon?'급하게 친 방풍망이 바람을 막아 줬어요!':'밤새 바람이 몰아쳐 사과가 우수수 떨어졌어요.';body=rc([['태풍 피해','−'+fmt(d.typKg)+'kg','dn'],d.typhoon?['통장',`−${man(C.netC)}`,'dn']:null])+nextBtn()}}
  else if(st.id=='harvest'){fx='harvest';o.mats=true;who='momo';once('w3',()=>{spend(-(v.cost[2]+v.cost[3]));calc()});
   const pc=Math.round((G.labor-1)*100);txt=pc>10?'올해는 일손이 귀해서 인건비가 많이 올랐어요… 그래도 수확해야죠!':pc<-5?'다행히 일손이 넉넉해서 인건비를 아꼈어요!':'드디어 수확! 살짝 비틀어 꼭지째 따야 정품이 돼요.';
@@ -697,8 +698,8 @@ function rMini(id){const g=GAMES[id];SC.treeFilter=G.tint||'';setScene({season:g
   <div class="mgtop"><span class="mgt"><i id="mgt"></i></span><b id="mgs"></b><b id="mgc" class="combo"></b></div>
   <div class="demotag" id="demotag">▶ 이렇게 해요</div>
   <div id="mgo" class="mgo" hidden></div></div>
- <div class="mghow" id="mghow"><b>${g.how}</b><span>${g.sub}</span><button class="btn go" data-a="mgstart" style="width:100%">준비됐어요!</button></div>
- <p class="hint" id="mgh">${g.hint}</p>`;
+ <div class="mghow" id="mghow"><b>${g.how}</b>${g.sub?`<span>${g.sub}</span>`:''}<button class="btn go" data-a="mgstart" style="width:100%">준비됐어요!</button></div>
+ <p class="hint ${id=='harv'?'legend':''}" id="mgh">${g.hint}</p>`;
  MG=newMG(id);demo()}
 function demo(){const m=MG;m.demo=true;m.run=true;let last=performance.now(),el=0;const keepTint=SC.treeFilter;
  const loop=now=>{if(MG!==m||!m.demo)return;const dt=Math.min(.05,(now-last)/1000);last=now;el+=dt;
@@ -807,7 +808,7 @@ GAMES.thin={name:'적과 러시',season:'spring',fx:'thin',time:C.mgTime,
 /* ---------- 3. 수확: 돌려 따기 + 선별 (정품 · 가공 · 폐기) ---------- */
 const BIN={p:{x:26,c:'#f08a1e',n:'정품'},g:{x:MW/2,c:'#2f8a4a',n:'가공'},x:{x:MW-26,c:'#8a8f96',n:'폐기'}};
 GAMES.harv={name:'돌려 따기',season:'harvest',fx:'harvest',time:C.hTime,
- how:'바늘이 초록일 때 톡!<br>상처 난 사과는 아래로 쓸기',sub:`${C.hTime}초 · 점점 빨라져요`,hint:'초록 = 꼭지째 정품 · 노랑 = 꼭지 빠짐(가공) · 빨강 = 떨어짐(폐기)',
+ how:'바늘이 초록일 때 톡!<br>썩은 사과는 아래로 쓸기',sub:'',hint:`<span class="lg"><i style="background:#0a8a55"></i>초록</span><span>꼭지째 → 정품</span><span class="lg"><i style="background:#f2c230"></i>노랑</span><span>꼭지 빠짐 → 가공</span><span class="lg"><i style="background:#e2382f"></i>빨강</span><span>떨어짐 → 폐기</span><span class="lg"><i style="background:#a8683a"></i>썩은 사과</span><span>아래로 쓸어내리기</span>`,
  init(m){m.jp=0;m.jg=0;m.jx=0;m.sortOk=0;m.sortBad=0;m.n=0;m.fly=[];m.sw=0;this.newA(m)},
  newA(m){const R=Math.random;m.n++;const lv=m.n;m.a={ang:R()*6.28,spd:C.hSpd+Math.min(lv,18)*C.hSpdUp,g:R()*6.28,gw:Math.max(C.hGwMin,C.hGw-lv*.025),bad:lv>2&&R()<.2,turn:0,slide:1,y0:null,done:false}},
  put(m,k){const b=BIN[k];m.fly.push({x:MW/2,y:49,tx:b.x,ty:MH-26,t:0,c:m.a.bad?'#a8683a':SC.fruit});m['j'+k]++},
@@ -930,5 +931,4 @@ window.__t={get MG(){return MG},get G(){return G},GAMES};
 G=fresh();initCast();render();requestAnimationFrame(loop);
 }
 </script>
-
 </body></html>

@@ -188,6 +188,9 @@ summary{cursor:pointer;color:var(--mute)}
 .req{background:var(--red);color:#fff;font-size:11px;padding:0 4px;margin-left:4px}.opt2{color:var(--mute);font-size:12px;margin-left:4px}
 .msg{color:var(--red);min-height:1em;margin:0 0 6px;font-size:14px}
 .prize.gift{display:block;background:#fff8d6;border:3px solid var(--ink);padding:10px 12px;margin:12px 0}.prize.gift>b{display:block;font:16px/1.4 'G11B',monospace}.prize ul{margin:6px 0 0;padding-left:18px;line-height:1.6}
+.pz{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:8px}.pz span{background:var(--ink);color:#ffd24a;font:13px/1.5 'G11B',monospace;padding:1px 8px;text-align:center}.pz i{font-style:normal;line-height:1.4}.pzn{margin:8px 0 0;font-size:13px;color:var(--mute)}
+/* TV(점수판) 배경용: ?tv=1 이면 장면만 보여요 */
+html.tv,html.tv body{margin:0;background:#2e1d14;overflow:hidden}html.tv .shell{padding:0;max-width:none}html.tv .console>*:not(.stagewrap),html.tv #card,html.tv #snd,html.tv #calc,html.tv #modal{display:none!important}html.tv .stagewrap{position:static;padding:0;border:0;box-shadow:none}html.tv #scene{max-height:none!important;width:100vw;height:100vh;aspect-ratio:auto;object-fit:cover;object-position:50% 78%}
 .submit{display:grid;gap:6px;background:#fff;border:3px solid var(--ink);padding:12px;margin:0 0 10px}.submit .chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4}.submit .chk input{width:18px;height:18px;margin:1px 0 0;flex:none}
 /* ---- 패널 안 세로 간격 통일: 덩어리 사이 14px, 라벨↔입력칸 6px ---- */
 #panel{--gap:14px}
@@ -290,7 +293,7 @@ const CFG={
  form:'https://docs.google.com/forms/d/e/1FAIpQLSfLrKKCODwjHmnOi3rVm_pS1skpvc_CV58b4rlcr107quHrqw/viewform',
  formEntries:null,           // 미리 채워진 링크를 받으면 {name:'entry.x',score:'entry.y',code:'entry.z'}
  kakao:'https://pf.kakao.com/_xbxhVzK',
- prize:{all:'모모씨네 그래놀라 한 봉',top10:'현장 선물',top3:'최종 1~3등 특별 선물 (행사 후 연락)'},
+ prize:{all:'모모씨네 그래놀라 한 봉',top5:'현장 선물',top3:'특별 선물 (행사 후 연락)'},
  tiers:[{min:23000000,name:'보은 사과 장인'},{min:19500000,name:'든든한 사과농부'},{min:0,name:'새내기 사과농부'}]  // 시뮬레이션 기준: 장인 상위 약 10%, 든든한 상위 약 33%
 };
 /* ---------- 경제 데이터 (기획 엑셀 기반, 팝업판은 3품종 · 단가는 평균 점수가 비슷하도록 조정) ---------- */
@@ -884,7 +887,7 @@ function rResult(){const v=VAR[G.v];setScene({season:'winter',fx:'night',crates:
   <div class="eq"><span>사과 판매 ${man(G.y*G.price)}</span><span>+ 통장 잔고 ${man(G.bal)}</span></div>
   <p class="rvrank">${v.n} 농부 중 <b>상위 약 ${top}%</b></p>${bar(G.v,G.final)}
   <div class="hand"><span>손맛 점수</span><b>${hand}</b><span>/ 300</span><small>비료 ${G.hand.fert} · 적과 ${G.hand.thin} · 수확 ${G.hand.harv}</small></div></div>
- <div class="prize gift"><b>🎁 선물</b><ul><li>참여 선물: ${CFG.prize.all} — <u>직원에게 이 화면을 보여 주세요</u></li><li>점수판 TOP 10: ${CFG.prize.top10}</li><li>${CFG.prize.top3}</li></ul></div>
+ <div class="prize gift"><b>🎁 도전 선물</b><div class="pz"><span>참여만 해도</span><i>${CFG.prize.all}</i><span>점수판 TOP 5</span><i>${CFG.prize.top5}</i><span>최종 1~3등</span><i>${CFG.prize.top3}</i></div><p class="pzn">직원에게 이 화면을 보여 주세요</p></div>
  ${CFG.board?`<div class="submit" id="subf">
   <label for="pphone">연락처 <span class="opt2">선택 · 최종 1~3등 선물 연락용</span></label><input type="tel" id="pphone" name="phone" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="tel">
   <label class="chk"><input type="checkbox" name="agree" value="1" id="pagree"> 선물 연락에만 쓰고, 행사가 끝나면 지우는 데 동의해요</label>
@@ -931,7 +934,7 @@ $('#coinIco').src=ico('coin');$('#ciImg').src=IMG.ci;sndLabel();
 $('#snd').addEventListener('click',()=>{auInit();AU.on=!AU.on;try{localStorage.setItem('apple-snd',AU.on?'1':'0')}catch(e){}if(AU.out)AU.out.gain.value=AU.on?.5:0;sndLabel();sfx('click')});
 const hudEl=$('#hud'),setH=()=>document.documentElement.style.setProperty('--hudH',hudEl.offsetHeight+'px');const hudRO=new ResizeObserver(setH);hudRO.observe(hudEl);
 window.__t={get MG(){return MG},get G(){return G},GAMES};
-G=fresh();initCast();render();requestAnimationFrame(loop);
+if(/[?&]tv=1/.test(location.search))document.documentElement.classList.add("tv");G=fresh();initCast();render();requestAnimationFrame(loop);
 /* 뒤로가기 가드 */
 let armed=false;const arm=()=>{if(armed||G.screen=='title')return;try{history.pushState({momo:1},'');armed=true}catch(e){}};
 setInterval(arm,500);

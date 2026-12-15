@@ -16,31 +16,31 @@ header{text-align:center}
 .logo{font-size:3.6cqw;color:var(--muted);letter-spacing:.35em}
 h1{font-size:8.4cqw;margin:1cqw 0 0;color:var(--gold);text-shadow:.8cqw .8cqw 0 var(--ink);line-height:1.1}
 .scene{position:relative;border:.8cqw solid var(--cream);box-shadow:1.4cqw 1.4cqw 0 var(--ink);line-height:0}
-.scene canvas{width:100%;aspect-ratio:12/5;image-rendering:pixelated;display:block}
-.scene .cap{position:absolute;left:0;right:0;bottom:1.6cqw;text-align:center;line-height:1.3;font-size:4.6cqw;text-shadow:.5cqw .5cqw 0 var(--ink)}
+.scene iframe{width:100%;aspect-ratio:2.3/1;border:0;display:block;pointer-events:none;background:#9fc4e8}
+.scene .cap{background:var(--ink);color:var(--gold);text-align:center;line-height:1.3;font-size:4.4cqw;padding:1.4cqw 0}
 .gift{background:var(--gold);color:#2e1d14;border:.8cqw solid var(--cream);box-shadow:1.4cqw 1.4cqw 0 var(--ink);padding:2.2cqw 3.4cqw;display:grid;gap:1cqw;position:relative;overflow:hidden}
 .gift::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 4.5s ease-in-out infinite}
 @keyframes shine{0%,55%{left:-40%}100%{left:130%}}
 .gift .t{font-size:4.4cqw;color:var(--red)}
-.gift div{display:grid;grid-template-columns:24cqw 1fr;gap:3cqw;align-items:center;font-size:4.3cqw;line-height:1.3}
+.gift div{display:grid;grid-template-columns:24cqw 1fr;gap:3cqw;align-items:center;font-size:4.2cqw;line-height:1.3}
 .gift div b{background:#2e1d14;color:var(--gold);text-align:center;padding:.8cqw 0;font-size:3.8cqw}
-.box{background:var(--panel);border:.8cqw solid var(--cream);box-shadow:1.4cqw 1.4cqw 0 var(--ink);padding:3cqw 3.4cqw;flex:1;min-height:0;display:flex;flex-direction:column}
-.box h2{font-size:5cqw;margin:0 0 2.2cqw;color:var(--gold);display:flex;justify-content:space-between;align-items:baseline}
+.box{background:var(--panel);border:.8cqw solid var(--cream);box-shadow:1.4cqw 1.4cqw 0 var(--ink);padding:2.4cqw 3cqw;flex:1;min-height:0;display:flex;flex-direction:column}
+.box h2{font-size:5cqw;margin:0 0 1.6cqw;color:var(--gold);display:flex;justify-content:space-between;align-items:baseline}
 .box h2 small{font-family:Galmuri11,sans-serif;font-size:3.6cqw;color:var(--muted)}.box h2 small b{color:var(--cream);font-size:4.6cqw}
-ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.6cqw;flex:1;min-height:0}
-li{flex:1;min-height:0;display:grid;grid-template-columns:10cqw 1fr auto;align-items:center;gap:2.4cqw;background:rgba(0,0,0,.22);padding:0 3cqw;font-size:5.2cqw;transition:background .6s}
+ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.2cqw;flex:1;min-height:0}
+li{flex:1;min-height:0;display:grid;grid-template-columns:10cqw 1fr auto;align-items:center;gap:2.4cqw;background:rgba(0,0,0,.22);padding:0 3cqw;font-size:4.7cqw;transition:background .6s}
 li .r{text-align:center}
 li .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 li .n small{color:var(--muted);font-size:3.4cqw;margin-left:1.6cqw}
 li .s{font-variant-numeric:tabular-nums}
-li:nth-child(1){flex:1.5;font-size:6.6cqw;background:#7a5a12;border:.5cqw solid var(--gold)}
+li:nth-child(1){flex:1.5;font-size:6cqw;background:#7a5a12;border:.5cqw solid var(--gold)}
 li:nth-child(1) .r{animation:bob 1.6s steps(2) infinite}
 @keyframes bob{50%{transform:translateY(-.8cqw)}}
-li:nth-child(2){flex:1.2;font-size:5.8cqw;background:#55606a}
-li:nth-child(3){flex:1.2;font-size:5.6cqw;background:#6b3f22}
+li:nth-child(2){flex:1.2;font-size:5.3cqw;background:#55606a}
+li:nth-child(3){flex:1.2;font-size:5.1cqw;background:#6b3f22}
 li.new{background:var(--red)!important}
 li.wait{color:var(--muted);opacity:.5}
-.promo{height:14cqw;flex:none;position:relative;overflow:hidden;border-top:.5cqw dashed rgba(255,246,224,.35);padding-top:1.5cqw}
+.promo{height:13cqw;flex:none;position:relative;overflow:hidden;border-top:.5cqw dashed rgba(255,246,224,.35);padding-top:1.5cqw}
 .promo p{position:absolute;inset:1.5cqw 0 0;margin:0;display:block;text-align:center;padding-top:.6cqw;font-size:4.4cqw;line-height:1.35;opacity:0;transform:translateY(40%);transition:opacity .7s,transform .7s}
 .promo p.on{opacity:1;transform:none}.promo p.out{opacity:0;transform:translateY(-40%)}
 .promo p b{color:var(--gold)}
@@ -55,14 +55,13 @@ li.wait{color:var(--muted);opacity:.5}
 <body>
 <div class="wrap">
   <header><div class="logo">모모씨네 MOMOSSINE</div><h1 class="B">🍎 사과농사 한 판</h1></header>
-  <div class="scene"><canvas id="cv" width="192" height="80"></canvas><div class="cap B">3분이면 끝! 사과 농부의 1년</div></div>
+  <div class="scene"><iframe id="cv" src="index.html?tv=1" title="과원 장면" tabindex="-1" scrolling="no"></iframe><div class="cap B">3분이면 끝! 사과 농부의 1년</div></div>
   <div class="gift"><span class="t B">🎁 도전 선물</span>
     <div><b class="B">참여만 해도</b><span>모모씨네 그래놀라 한 봉</span></div>
-    <div><b class="B">TOP 10</b><span>현장 선물</span></div>
+    <div><b class="B">TOP 5</b><span>이름 올리면 현장 선물</span></div>
     <div><b class="B">최종 1~3등</b><span>특별 선물 (행사 후 연락)</span></div>
   </div>
   <section class="box"><h2 class="B">최고 농부 TOP 5 <small>지금까지 <b id="cnt">0</b>명 도전</small></h2><ol id="top"></ol></section>
-  <div class="tick" id="recent"></div>
   <div class="promo" id="promo">
     <p>보은에서 <b>38년</b> 사과를 키운<br>모모씨네 과원 이야기</p>
     <p>부스에서 <b>모모씨네 음료베이스</b><br>시음해 보세요 🍹</p>
@@ -94,9 +93,7 @@ function draw(b){
  const medal=['👑','2','3','4','5'];
  for(let i=0;i<TOP_N;i++){const r=b.top[i];
   top.appendChild(r?li(medal[i],r.name,r.org,man(r.score),isNew(r)?'new':''):li(medal[i],'도전을 기다려요','','—','wait'))}
- const rc=$('#recent');rc.textContent='';
- if(b.recent.length){rc.append('방금 도전 · ');b.recent.slice(0,4).forEach((r,i)=>{if(i)rc.append(' · ');const e=document.createElement('b');e.textContent=r.name;rc.append(e,' '+man(r.score))})}
- if(fresh.length){const r=fresh.sort((a,b)=>b.score-a.score)[0];const rank=b.top.findIndex(t=>key(t)==key(r))+1;celebrate(r,rank)}
+  if(fresh.length){const r=fresh.sort((a,b)=>b.score-a.score)[0];const rank=b.top.findIndex(t=>key(t)==key(r))+1;celebrate(r,rank)}
 }
 function celebrate(r,rank){const f=$('#flash'),fin=$('#fin');fin.textContent='';
  const big=rank&&rank<=TOP_N;
@@ -117,34 +114,5 @@ poll();setInterval(poll,POLL_MS);
 (()=>{const ps=[...document.querySelectorAll('#promo p')];let k=0;ps[0].classList.add('on');
  setInterval(()=>{const a=ps[k];a.classList.remove('on');a.classList.add('out');setTimeout(()=>a.classList.remove('out'),800);k=(k+1)%ps.length;ps[k].classList.add('on')},5000)})();
 
-/* ---------- 도트 과수원 (별 보는 밤) ---------- */
-(()=>{const cv=$('#cv'),g=cv.getContext('2d'),W=192,H=80,GY=66;
- const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x|0,y|0,w,h)};
- const stars=Array.from({length:46},()=>({x:Math.random()*W|0,y:Math.random()*44|0,p:Math.random()*6}));
- const trees=[18,52,96,140,174].map((x,i)=>({x,s:i%2?13:15,apples:[]}));
- trees.forEach(t=>{for(let k=0;k<7;k++){const a=Math.random()*6.28,d=Math.random()*(t.s-4);t.apples.push({dx:Math.cos(a)*d|0,dy:Math.sin(a)*d*.8|0,on:1,t:0})}});
- const falls=[];let shoot=null,fx=60,fd=1,ft=0,T=0;
- function disc(cx,cy,r,c){g.fillStyle=c;for(let y=-r;y<=r;y++){const w=Math.round(Math.sqrt(r*r-y*y));g.fillRect(cx-w,cy+y,w*2+1,1)}}
- function farmer(x,step){const y=GY-12;R(x-3,y,7,2,'#e8c25a');R(x-2,y-1,5,1,'#e8c25a');R(x-2,y+2,5,3,'#f2c9a0');R(x-1,y+3,1,1,'#2e1d14');R(x+1,y+3,1,1,'#2e1d14');
-  R(x-2,y+5,5,4,'#3b6fb6');R(x-3,y+6,1,2,'#f2c9a0');R(x+3,y+6,1,2,'#f2c9a0');
-  if(step){R(x-2,y+9,2,3,'#5a3a22');R(x+1,y+9,2,2,'#5a3a22')}else{R(x-2,y+9,2,2,'#5a3a22');R(x+1,y+9,2,3,'#5a3a22')}
-  const bx=x+fd*5;R(bx-2,y+6,5,4,'#a8683a');R(bx-2,y+6,5,1,'#7a4a22');R(bx-1,y+5,1,1,'#e3262c');R(bx+1,y+5,1,1,'#e3262c')}
- function frame(){T++;
-  const sky=g.createLinearGradient(0,0,0,GY);sky.addColorStop(0,'#0b1430');sky.addColorStop(1,'#2a3a6a');g.fillStyle=sky;g.fillRect(0,0,W,GY);
-  stars.forEach(s=>{const b=(Math.sin(T/18+s.p)+1)/2;if(b>.25)R(s.x,s.y,1,1,b>.8?'#fff6e0':'#8fa0d0')});
-  disc(160,14,7,'#fff1b8');disc(163,12,6,'#22305e');
-  if(!shoot&&Math.random()<.006)shoot={x:20+Math.random()*100,y:4+Math.random()*12,l:0};
-  if(shoot){shoot.l++;for(let i=0;i<8;i++)R(shoot.x+shoot.l*2.4-i*2,shoot.y+shoot.l*.9-i*.75,1,1,i<2?'#fff':'#9fb0e0');if(shoot.l>26)shoot=null}
-  g.fillStyle='#1d3a2a';g.beginPath();g.moveTo(0,GY);for(let x=0;x<=W;x+=8)g.lineTo(x,GY-14-Math.sin(x/23)*7-Math.sin(x/9)*2);g.lineTo(W,GY);g.fill();
-  R(0,GY,W,H-GY,'#2c5a2e');for(let x=0;x<W;x+=6)R(x+(T>>4)%2,GY+3+(x*7)%9,1,2,'#3f7a3a');
-  for(const t of trees){R(t.x-1,GY-t.s+2,3,t.s-2,'#6b4428');disc(t.x,GY-t.s-4,t.s-2,'#2f6b34');disc(t.x-2,GY-t.s-6,t.s-6,'#3f8a42');
-   for(const a of t.apples){if(a.on)R(t.x+a.dx,GY-t.s-4+a.dy,2,2,'#e3262c');else if(++a.t>420){a.on=1;a.t=0}}}
-  if(T%70==0){const t=trees[Math.random()*trees.length|0],a=t.apples[Math.random()*t.apples.length|0];
-   if(a.on){a.on=0;falls.push({x:t.x+a.dx,y:GY-t.s-4+a.dy,v:0,b:0,life:0})}}
-  for(let i=falls.length-1;i>=0;i--){const f=falls[i];f.v+=.12;f.y+=f.v;if(f.y>=GY-1){f.y=GY-1;if(f.b<2){f.v=-f.v*.35;f.b++}else f.v=0}
-   f.life++;R(f.x,f.y-1,2,2,'#e3262c');R(f.x,f.y-2,1,1,'#5a3a22');if(f.life>160)falls.splice(i,1)}
-  ft++;if(ft%3==0){fx+=fd*.6;if(fx>176||fx<14)fd=-fd}farmer(fx,(ft>>3)%2);
-  requestAnimationFrame(frame)}
- frame()})();
 </script>
 </body></html>

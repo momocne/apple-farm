@@ -875,7 +875,7 @@ function reveal(tier){const v=VAR[G.v],top=rankPct(G.v,G.final);const el=documen
   <div class="stamp ${G.broke?'broke':''}" id="stamp">${tier}</div>
   ${G.broke?`<p class="rveq">${G.brokeAt}, ${G.brokeAt=='10월'?'수확 인건비를':'작업비를'} 낼 돈이 없어요.<br>올해 농사는 여기까지예요…</p>`:`<p class="rveq">사과 판매 ${man(G.y*G.price)} + 통장 잔고 ${man(G.bal)}</p>
   <p class="rvrank">${v.n} 농부 중 <b>상위 약 ${top}%</b></p>${bar(G.v,G.final)}`}
-  <button class="btn go" id="rvok" style="width:100%">확인</button>${CFG.board?`<a class="rvlink" href="${CFG.board}?view=board" target="_blank" rel="noopener">실시간 점수판 보기 →</a>`:''}</div>`;
+  <button class="btn go" id="rvok" style="width:100%">확인</button></div>`;
  document.body.appendChild(el);const n=el.querySelector('#rvn'),t0=performance.now(),dur=RM?0:1300;
  const step=now=>{const k=dur?Math.min(1,(now-t0)/dur):1,e=1-(1-k)**3;n.textContent=fmt(Math.round(G.final*e))+'원';if(k<1){if(((now/80)|0)%2)beep(660+k*500,.03,{w:'p25',v:.15});requestAnimationFrame(step)}else{setTimeout(()=>{const s=el.querySelector('#stamp');s.classList.add('on');sfx('out');setTimeout(()=>{el.querySelector('.rv').classList.add('shake');sfx('fan')},180)},250)}};
  requestAnimationFrame(step);el.querySelector('#rvok').onclick=()=>{sfx('click');el.remove()}}
@@ -893,14 +893,12 @@ function rResult(){const v=VAR[G.v];setScene({season:'winter',fx:'night',crates:
   <label class="chk"><input type="checkbox" name="agree" value="1" id="pagree"> 선물 연락에만 쓰고, 행사가 끝나면 지우는 데 동의해요</label>
   <p class="msg" id="smsg"></p><a class="btn go" id="subgo" href="#" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">점수판에 올리기</a></div>`:''}
  <div class="stack">
-  ${CFG.board?`<a class="btn" href="${CFG.board}?view=board" target="_blank" rel="noopener" style="text-decoration:none">실시간 점수판 보기</a>`:''}
   <a class="btn k" href="${CFG.kakao}" target="_blank" rel="noopener" style="text-decoration:none">모모씨네 카카오톡 채널 추가</a>
   <button class="btn" data-a="retry">한 번 더 도전</button></div>
- <div class="mboard" id="mboard" hidden><b>지금 점수판 TOP 5</b><ol></ol></div>
  <p class="codeline">기록 번호 ${code}</p>
  ${dlg('momo')}
  ${story('village','모모씨네 사과로 만든 사과즙, 부스에서 맛보고 가세요!')}`;
- mountDlg(`수고했어요, ${G.name}님! 한 번 더 하면 더 잘할 거예요.`);if(!document.getElementById('reveal'))reveal(tier);loadBoard();
+ mountDlg(`수고했어요, ${G.name}님! 한 번 더 하면 더 잘할 거예요.`);if(!document.getElementById('reveal'))reveal(tier);
  const go=$('#subgo');if(go){const base=`${CFG.board}?name=${encodeURIComponent(G.name)}&org=${encodeURIComponent(G.org||'')}&score=${Math.round(G.final)}&hand=${hand}&code=${encodeURIComponent(code)}`;
   const upd=()=>{const ph=$('#pphone').value.replace(/[^0-9]/g,''),ok=/^01\d{8,9}$/.test(ph),ag=$('#pagree').checked,m=$('#smsg');
    if(ph&&(!ok||!ag)){go.removeAttribute('href');go.classList.add('off');m.textContent=!ok?(ph.length>=10?'연락처를 다시 확인해 주세요 (예: 010-1234-5678)':''):'연락처를 남기려면 동의에 체크해 주세요'}
@@ -911,14 +909,12 @@ function rBroke(){const v=VAR[G.v];
  panel.innerHTML=`<div class="score"><span class="stamp on still broke">파산</span><span class="sub">${esc(G.name)}님 · ${v.n} · ${G.brokeAt}</span><span class="big">0원</span>
   <p class="rveq">돈이 모자라 작업비를 못 냈어요.<br>비용을 쓸 땐 <b>앞으로 낼 작업비</b>를 꼭 남겨 두세요!</p></div>
  <div class="stack"><button class="btn go" data-a="retry">다시 도전</button>
-  ${CFG.board?`<a class="btn" href="${CFG.board}?view=board" target="_blank" rel="noopener" style="text-decoration:none">실시간 점수판 보기</a>`:''}
   <a class="btn k" href="${CFG.kakao}" target="_blank" rel="noopener" style="text-decoration:none">모모씨네 카카오톡 채널 추가</a></div>
  ${dlg('chunja')}`;mountDlg('괜찮아요! 농사는 돈 관리도 실력이에요. 한 번 더 해 봐요.');if(!document.getElementById('reveal'))reveal('파산')}
 // 점수판 TOP 5 불러오기 (JSONP). claude.ai 안에서는 보안상 막혀서 조용히 숨김, 호스팅 주소에서는 작동
 function loadBoard(){if(!CFG.board)return;const cb='__mb'+Date.now();window[cb]=d=>{delete window[cb];const box=$('#mboard');if(!box||!d||!d.top)return;const ol=box.querySelector('ol');ol.textContent='';
   d.top.slice(0,5).forEach((r,i)=>{const li=document.createElement('li');const a=document.createElement('span');a.textContent=(i+1)+'. '+r.name+(r.org?' · '+r.org:'');const b=document.createElement('b');b.textContent=man(r.score);li.append(a,b);ol.appendChild(li)});box.hidden=!d.top.length};
  const s=document.createElement('script');s.src=CFG.board+'?api=top&callback='+cb;s.onerror=()=>{delete window[cb];s.remove()};document.head.appendChild(s)}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G&&G.screen=='result')loadBoard()});
 
 function act(a,v){
  if(a=='start'){G.name=(G.name||'').trim();G.org=(G.org||'').trim();if(!G.name){const m=$('#tmsg');if(m)m.textContent='이름이나 닉네임을 적어 주세요!';$('#pname').focus();sfx('sad');return}G.screen='variety'}

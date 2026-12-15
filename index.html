@@ -904,7 +904,12 @@ function rResult(){const v=VAR[G.v];setScene({season:'winter',fx:'night',crates:
    if(ph&&(!ok||!ag)){go.removeAttribute('href');go.classList.add('off');m.textContent=!ok?(ph.length>=10?'연락처를 다시 확인해 주세요 (예: 010-1234-5678)':''):'연락처를 남기려면 동의에 체크해 주세요'}
    else{go.href=base+(ph?`&phone=${ph}&agree=1`:'');go.classList.remove('off');m.textContent=''}};
   upd();$('#pphone').oninput=upd;$('#pagree').onchange=upd;
-  go.onclick=e=>{upd();if(!go.getAttribute('href')){e.preventDefault();e.stopPropagation();const ph=$('#pphone').value.replace(/[^0-9]/g,'');$('#smsg').textContent=/^01\d{8,9}$/.test(ph)?'연락처를 남기려면 동의에 체크해 주세요':'연락처를 다시 확인해 주세요 (예: 010-1234-5678)';sfx('sad');return}sfx('jingle')}}}
+  go.onclick=e=>{upd();if(!go.getAttribute('href')){e.preventDefault();e.stopPropagation();const ph=$('#pphone').value.replace(/[^0-9]/g,'');$('#smsg').textContent=/^01\d{8,9}$/.test(ph)?'연락처를 남기려면 동의에 체크해 주세요':'연락처를 다시 확인해 주세요 (예: 010-1234-5678)';sfx('sad');return}sfx('jingle');
+   /* github.io에서는 페이지 이동 없이 백그라운드로 전송 (자녀 구글계정 차단 회피) */
+   if(/github\.io$/.test(location.hostname)&&window.fetch){e.preventDefault();e.stopPropagation();if(go.dataset.sent)return;
+    const url=go.href;go.dataset.sent='1';go.classList.add('off');go.textContent='올리는 중…';
+    fetch(url,{mode:'no-cors',credentials:'omit',cache:'no-store'}).then(()=>{go.textContent='점수판에 올렸어요 ✓';$('#smsg').textContent='🎉 TV 점수판을 확인해 보세요!';$('#pphone').disabled=true;$('#pagree').disabled=true})
+     .catch(()=>{delete go.dataset.sent;go.classList.remove('off');go.textContent='점수판에 올리기';$('#smsg').textContent='인터넷이 불안정해요. 다시 눌러 주세요'})}}}}
 function rBroke(){const v=VAR[G.v];
  panel.innerHTML=`<div class="score"><span class="stamp on still broke">파산</span><span class="sub">${esc(G.name)}님 · ${v.n} · ${G.brokeAt}</span><span class="big">0원</span>
   <p class="rveq">돈이 모자라 작업비를 못 냈어요.<br>비용을 쓸 땐 <b>앞으로 낼 작업비</b>를 꼭 남겨 두세요!</p></div>

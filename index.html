@@ -752,12 +752,12 @@ function mgEnd(){MG.live=false;MG.run=false;const bx=$('#mgbox');bx.onpointerdow
 
 /* ---------- 1. 비료 주기: 양분 줄다리기 ---------- */
 GAMES.fert={name:'비료 주기',season:'spring',fx:'fert',time:C.fTime,
- how:'꾹 누르면 양분 ↑, 떼면 ↓<br>초록 칸 안에 맞추세요!',sub:`${C.fTime}초 · 많아도 적어도 사과가 덜 열려요`,hint:'게임 칸 아무 데나 꾹 누르고 있기',
+ how:'왼쪽 막대가 비료 양이에요<br>꾹 누르면 ↑ · 손 떼면 ↓<br>움직이는 <span style="color:#0a8a55">초록 칸</span>을 따라가세요!',sub:`${C.fTime}초 · 초록 칸 안에 오래 있을수록 사과가 많이 열려요`,hint:'게임 칸 아무 데나 꾹 누르고 있기',
  init(m){m.L=.5;m.hold=false;m.zc=.5;m.zh=C.fZone;m.tin=0;m.tover=0;m.tunder=0;m.ph=Math.random()<.5?0:Math.PI},
  down(m){m.hold=true},up(m){m.hold=false},
- bot(m,dt){const want=m.hold?m.L<.9:m.L<.1;if(want!=m.hold){want?this.down(m):this.up(m)}m.fg={x:150,y:m.hold?64:58,press:m.hold,label:m.hold?'누르면 ↑':'떼면 ↓'}},
+ bot(m,dt){const want=m.hold?m.L<m.zc+.08:m.L<m.zc-.08;if(want!=m.hold){want?this.down(m):this.up(m)}m.fg={x:150,y:m.hold?64:58,press:m.hold,label:m.hold?'누르면 ↑':'떼면 ↓'}},
  update(m,dt){const el=m.g.time-m.t;m.L=Math.max(0,Math.min(1,m.L+(m.hold?C.fUp:-C.fDown)*dt));
-  const sp=1+el*C.fAccel;m.zc=m.demo?.5:.5+.26*Math.sin(m.ph+el*C.fSpd*sp)+.08*Math.sin(m.ph*2+el*2.3*C.fSpd*sp);m.zh=m.t<=3?C.fZone-.05:C.fZone;
+  const sp=1+el*C.fAccel;m.zc=.5+(m.demo?.7:1)*.26*Math.sin(m.ph+el*C.fSpd*sp)+.08*Math.sin(m.ph*2+el*2.3*C.fSpd*sp);m.zh=m.t<=3?C.fZone-.05:C.fZone;
   const lo=m.zc-m.zh/2,hi=m.zc+m.zh/2;if(m.L>hi){m.tover+=dt;m.state='over'}else if(m.L<lo){m.tunder+=dt;m.state='under'}else{m.tin+=dt;m.state='in'}
   if(m.hold&&!m.demo&&Math.random()<.6)m.parts.push({x:108+Math.random()*40,y:26,vx:0,vy:1.5,c:'#ffffff',l:.6});
   if(!m.demo)SC.treeFilter=m.state=='over'?'saturate(1.7) brightness(.8)':m.state=='under'?'sepia(.7) saturate(.7) brightness(1.08)':''},
@@ -776,7 +776,7 @@ GAMES.fert={name:'비료 주기',season:'spring',fx:'fert',time:C.fTime,
   [[0,-62,24],[-14,-50,16],[14,-50,16],[0,-78,15]].forEach(([dx,dy,r],i)=>{x.fillStyle='#2e1d14';x.beginPath();x.arc(tx+dx*k,ty+dy*k,r*k+1.5,0,7);x.fill()});
   [[0,-62,24],[-14,-50,16],[14,-50,16],[0,-78,15]].forEach(([dx,dy,r],i)=>{x.fillStyle=col[i%3];x.beginPath();x.arc(tx+dx*k,ty+dy*k,r*k,0,7);x.fill()});
   if(st!='over'){x.fillStyle='#fff';for(let i=0;i<10;i++){const a=i*2.4,rr=8+(i*5)%14;x.fillRect(tx+Math.cos(a)*rr*k,ty-62*k+Math.sin(a)*rr*k,2,2)}}
-  x.font="700 11px 'G11B', monospace";x.fillStyle=st=='in'?'#0a8a55':st=='over'?'#e2382f':'#8a6a1a';x.fillText(st=='in'?'딱 좋아요':st=='over'?'너무 많아요!':'부족해요!',tx,MH-2)},
+  x.font="700 11px 'G11B', monospace";x.textAlign='right';{const tt=st=='in'?'딱 좋아요':st=='over'?'과다! 손 떼기 ▼':'부족! 꾹 누르기 ▲',w=x.measureText(tt).width;x.fillStyle=st=='in'?'#0a8a55':st=='over'?'#e2382f':'#a8781a';x.fillRect(MW-w-9,MH-13,w+8,13);x.fillStyle='#fff';x.fillText(tt,MW-5,MH-3)}},
  end(m){const tot=m.tin+m.tover+m.tunder||1,a=m.tin/tot,o=m.tover/tot,u=m.tunder/tot;const ym=C.fBase+C.fIn*a,pm=1;
   const y0=G.y,p0=G.price;G.y=Math.round(G.y*ym);G.price=Math.round(G.price*pm);G.dec.fIn=a;G.dec.fOver=o;G.dec.fUnder=u;G.hand.fert=Math.round(a*100);
   SC.treeFilter=o>.35?'saturate(1.4) brightness(.88)':u>.35?'sepia(.45) saturate(.8)':'';G.tint=SC.treeFilter;setScene({treeFilter:SC.treeFilter});

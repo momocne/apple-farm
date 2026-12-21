@@ -71,6 +71,7 @@ li.wait{color:var(--muted);opacity:.5}
     <p>서리·병충해·도둑까지!<br><b>진짜 농부의 선택</b>을 해 보세요</p>
   </div>
 </div>
+<video id="awake" muted loop playsinline autoplay preload="auto" aria-hidden="true" style="position:fixed;right:0;bottom:0;width:4px;height:4px;opacity:.01;pointer-events:none"><source src="keepawake.mp4" type="video/mp4"><source src="keepawake.webm" type="video/webm"></video>
 <div id="sndHint" class="B">🔊 리모컨 확인 버튼을 누르면 소리가 나와요</div>
 <div class="flash B" id="flash"><div class="in" id="fin"></div></div>
 <script>
@@ -150,6 +151,15 @@ function poll(){if(tag)tag.remove();tag=document.createElement('script');tag.src
 window.onTop=b=>{try{draw(b)}catch(e){}};
 for(let i=0;i<TOP_N;i++)$('#top').appendChild(li(['👑','2','3','4','5'][i],'불러오는 중…','','','wait'));
 poll();setInterval(poll,POLL_MS);
+
+/* ---------- 화면 꺼짐 방지: 영상 재생 중인 것처럼 + Wake Lock ---------- */
+(()=>{const v=document.getElementById('awake');let lock=null;
+ const play=()=>{try{v.muted=true;const pr=v.play();if(pr)pr.catch(()=>{})}catch(e){}};
+ const wake=async()=>{try{if('wakeLock' in navigator&&!lock&&document.visibilityState=='visible'){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}}catch(e){}};
+ play();wake();
+ ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{play();wake()}));
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'){play();wake()}});
+ setInterval(()=>{if(v.paused)play();wake()},20000)})();
 
 /* ---------- 홍보 문구 순환 ---------- */
 (()=>{const ps=[...document.querySelectorAll('#promo p')];let k=0;ps[0].classList.add('on');

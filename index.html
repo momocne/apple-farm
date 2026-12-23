@@ -639,7 +639,11 @@ const STEPS=[
  {id:'harvest',s:'harvest',m:'10월',sub:'수확의 계절'},
  {id:'harv',s:'harvest',m:'10월',mini:1}
 ];
-function begin(){const v=VAR[G.v];G.bal=C.start;G.y=v.kg;G.price=v.price;G.dec={};G.done={};G.hand={fert:0,thin:0,harv:0};G.t0=Date.now();G.final=null;SC.fruit=v.col;SC.treeFilter='';G.tint='';Object.assign(shown,{y:G.y,p:G.price,b:G.bal});calc(true);G.screen='step';G.si=0;G.phase=0;lastCard='';render()}
+/* 도전 1회 기록: 시작 버튼을 누를 때마다 서버에 조용히 알림 (github.io에서만, 실패해도 게임엔 영향 없음) */
+function playPing(){try{if(!CFG.board||!/github\.io$/.test(location.hostname)||!window.fetch)return;
+ const q=new URLSearchParams({api:'play',name:G.name||'',v:(VAR[G.v]||{}).n||'',org:G.org||'',_:Date.now()});
+ fetch(CFG.board+'?'+q,{mode:'no-cors',credentials:'omit',cache:'no-store'}).catch(()=>{})}catch(e){}}
+function begin(){playPing();const v=VAR[G.v];G.bal=C.start;G.y=v.kg;G.price=v.price;G.dec={};G.done={};G.hand={fert:0,thin:0,harv:0};G.t0=Date.now();G.final=null;SC.fruit=v.col;SC.treeFilter='';G.tint='';Object.assign(shown,{y:G.y,p:G.price,b:G.bal});calc(true);G.screen='step';G.si=0;G.phase=0;lastCard='';render()}
 function next(){G.si++;G.phase=0;MG=null;if(G.si>=STEPS.length){G.final=score();G.screen='result'}render()}
 function once(k,fn){if(!G.done[k]){G.done[k]=1;fn()}}
 const r50=k=>Math.round(k/50)*50;

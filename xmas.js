@@ -32,7 +32,9 @@
   @keyframes xmBlink{50%{filter:brightness(.55)}}
   html.xmas-big #panel{border:6px solid transparent!important;border-image:repeating-linear-gradient(45deg,#c8102e 0 12px,#fffaf0 12px 24px) 6!important}
   html.xmas-big #panel h1.logo{position:relative}
-  html.xmas-big #panel h1.logo::after{content:'';position:absolute;right:-2px;top:-34px;width:64px;height:68px;background:var(--xm-santa) center/contain no-repeat;image-rendering:pixelated;transform:rotate(10deg);filter:drop-shadow(3px 3px 0 rgba(46,29,20,.3))}
+  html.xmas-big #panel h1.logo::after{content:'';position:absolute;right:-10px;top:-46px;width:112px;height:119px;background:var(--xm-santa) center/contain no-repeat;image-rendering:pixelated;transform-origin:50% 90%;animation:xmBob 1.6s steps(4) infinite;filter:drop-shadow(4px 4px 0 rgba(46,29,20,.28))}
+  @keyframes xmBob{0%,100%{transform:rotate(8deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-5px)}}
+  @media (prefers-reduced-motion:reduce){html.xmas-big #panel h1.logo::after{animation:none;transform:rotate(6deg)}}
   img.xm-santa{width:1.15em;height:auto;vertical-align:-.18em;image-rendering:pixelated;display:inline-block}
   html.xmas-big .stagewrap{border-color:#c8102e!important;background:#c8102e!important}
   html.xmas-big .btn.go{background:#c8102e!important}

@@ -32,7 +32,8 @@
   @keyframes xmBlink{50%{filter:brightness(.55)}}
   html.xmas-big #panel{border:6px solid transparent!important;border-image:repeating-linear-gradient(45deg,#c8102e 0 12px,#fffaf0 12px 24px) 6!important}
   html.xmas-big #panel h1.logo{position:relative}
-  html.xmas-big #panel h1.logo::after{content:'🎅';position:absolute;right:-4px;top:-30px;font-size:46px;transform:rotate(14deg);filter:drop-shadow(2px 2px 0 rgba(0,0,0,.3))}
+  html.xmas-big #panel h1.logo::after{content:'';position:absolute;right:-2px;top:-34px;width:64px;height:68px;background:var(--xm-santa) center/contain no-repeat;image-rendering:pixelated;transform:rotate(10deg);filter:drop-shadow(3px 3px 0 rgba(46,29,20,.3))}
+  img.xm-santa{width:1.15em;height:auto;vertical-align:-.18em;image-rendering:pixelated;display:inline-block}
   html.xmas-big .stagewrap{border-color:#c8102e!important;background:#c8102e!important}
   html.xmas-big .btn.go{background:#c8102e!important}
   html.xmas-big .btn.k{background:#1f5135!important;color:#fff!important}
@@ -63,8 +64,19 @@
       p.innerHTML = '메리 크리스마스! 오늘 하루만 열린 크리스마스 에디션이었어요.<br>보은 모모씨네 과원에서 따뜻한 연말 보내세요 🍎';
     });
   }
-  const mo = new MutationObserver(() => { ribbon(); story(); });
-  const start = () => { topBanner(); ribbon(); story(); const panel = document.getElementById('panel'); if (panel) mo.observe(panel, { childList: true, subtree: true }); scene(); if (BIG && !tv) pageSnow(); };
+
+  /* ---------- 도트 산타 (게임 그림체에 맞춘 픽셀) ---------- */
+  const SANTA = ["..........kkkk..", ".........kwwwwk.", "......kkkkwwwwk.", "....kkrrrrkkkk..", "...krrrrrrrRk...", "..krrrrrrrrRRk..", ".kwwwwwwwwwwwwk.", ".kwwwwwwwwwwwwk.", "..kssssssssssk..", "..kssesssssessk.", "..kpssssssssspk.", ".kwwwwsrrswwwwk.", ".kwwwwwwwwwwwwk.", "..kwwwwwwwwwwk..", "...kwwwwwwwwk...", "....kkwwwwkk....", "......kkkk......"];
+  const SPAL = { k: '#2e1d14', r: '#d8262c', R: '#9e1b1b', w: '#fffaf0', s: '#ffd2a8', p: '#f2948a', e: '#2e1d14' };
+  const SANTA_URL = (() => { const c = document.createElement('canvas'); c.width = 16; c.height = SANTA.length; const g = c.getContext('2d');
+    SANTA.forEach((row, y) => [...row].forEach((ch, x) => { if (SPAL[ch]) { g.fillStyle = SPAL[ch]; g.fillRect(x, y, 1, 1); } })); return c.toDataURL(); })();
+  document.documentElement.style.setProperty('--xm-santa', `url(${SANTA_URL})`);
+  function pixSanta(root) { // 글자 속 🎅 이모지를 도트 산타로
+    if (!root) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes('🎅') ? 1 : 3 }); const list = []; while (w.nextNode()) list.push(w.currentNode);
+    list.forEach(n => { const parts = n.nodeValue.split('🎅'), f = document.createDocumentFragment(); parts.forEach((t, i) => { if (i) { const im = new Image(); im.src = SANTA_URL; im.className = 'xm-santa'; im.alt = '산타'; f.appendChild(im); } if (t) f.appendChild(document.createTextNode(t)); }); n.replaceWith(f); });
+  }
+  const mo = new MutationObserver(() => { ribbon(); story(); pixSanta(document.getElementById('panel')); });
+  const start = () => { topBanner(); ribbon(); story(); pixSanta(document.body); const panel = document.getElementById('panel'); if (panel) mo.observe(panel, { childList: true, subtree: true }); scene(); if (BIG && !tv) pageSnow(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 

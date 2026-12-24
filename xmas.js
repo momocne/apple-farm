@@ -101,8 +101,7 @@
       const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
       g.clearRect(0, 0, 256, 144);
       if (BIG) {
-        // 눈 쌓인 땅
-        R(0, 128, 256, 16, 'rgba(255,255,255,.55)'); for (let x = 0; x < 256; x += 6) R(x, 126 + ((x * 7) % 3), 6, 3, '#ffffff');
+                
         // 큰 트리 (오른쪽) + 오너먼트
         const cx = 224, by = 128; xtree(cx, by);
         orn.forEach((o, i) => { const lit = RM || ((Math.floor(t * 2) + i) % 3 !== 0); const y = by - 8 - o.dy, half = Math.max(2, 32 - o.dy * .45); R(cx + Math.max(-half, Math.min(half, o.dx)) - 1, y, 3, 3, lit ? o.c : '#5a4a40'); });

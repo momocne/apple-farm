@@ -661,8 +661,8 @@ function rTitle(){if(evOver())return rClosed();$('#hMon').textContent='시작';$
  <p class="flow-cap">🗓 이런 순서로 1년이 흘러가요</p>
  <ol class="flow" aria-label="게임 진행 순서">${[['🍎','품종'],['🌱','비료',1],['❄️','서리'],['✂️','적과',1],['🐛','병해'],['🌙','서리꾼'],['🧺','수확',1],['💰','점수']].map(([i,t,h],k)=>`<li class="${h?'h':''}"><i aria-hidden="true">${i}</i><span><em>${k+1}</em>${t}</span></li>`).join('')}</ol>
  <p class="flow-note"><i></i><span><b>노란 동그라미는 직접 하는 미니게임!</b> 손맛대로 수확이 늘어나는 기회예요 · 「한 판 시작」을 누르면 순서대로 진행돼요</span></p>
- <label for="pname">이름 또는 닉네임 <b class="req">필수</b></label><input type="text" id="pname" maxlength="8" placeholder="예: 김동현, 사과왕" value="${esc(G.name)}" autocomplete="off">
- <label for="porg" style="margin-top:8px">소속·동네 <span class="opt2">선택</span></label><input type="text" id="porg" maxlength="10" placeholder="예: 보은군청, 산외면, 보은고" value="${esc(G.org)}" autocomplete="off">
+ <label for="pname">이름 또는 닉네임 <b class="req">필수</b></label><input type="text" id="pname" maxlength="8" placeholder="예: 사과왕, 꿀사과" value="${esc(G.name)}" autocomplete="off">
+ <label for="porg" style="margin-top:8px">소속·동네 <span class="opt2">선택</span></label><input type="text" id="porg" maxlength="10" placeholder="예: ○○회사, ○○동" value="${esc(G.org)}" autocomplete="off">
  <p class="hint" style="margin:4px 0 12px">점수판에 ${EV?'닉네임':'이름'}과 소속이 함께 올라가요. 꼭 실명이 아니어도 돼요.</p><p class="msg" id="tmsg"></p>
  <button class="btn go" data-a="start" style="width:100%">한 판 시작 (약 3분)</button>
  ${dlg('momo')}`;
@@ -924,7 +924,7 @@ function rResult(){const v=VAR[G.v];setScene({season:'winter',fx:'night',crates:
  :`<div class="prize gift"><b>🎁 도전 선물</b><div class="pz"><span>참여만 해도</span><i>${CFG.prize.all}</i><span>점수판 TOP 5</span><i>${CFG.prize.top5}</i><span>최종 1~3등</span><i>${CFG.prize.top3}</i></div><p class="pzn">직원에게 이 화면을 보여 주세요</p></div>`}
  ${CFG.board?(EV?`<div class="submit ev" id="subf">
   <b class="subt">쿠폰 받고 점수판에 올리기</b>
-  <label for="pnid">네이버 아이디 <b class="req">필수</b> <span class="opt2">쿠폰이 이 아이디로 발급돼요</span></label><input type="text" id="pnid" maxlength="40" placeholder="네이버 아이디 (예: momocne)" autocomplete="username" autocapitalize="none" spellcheck="false">
+  <label for="pnid">네이버 아이디 <b class="req">필수</b> <span class="opt2">쿠폰이 이 아이디로 발급돼요</span></label><input type="text" id="pnid" maxlength="40" placeholder="네이버 아이디 (예: apple1234)" autocomplete="username" autocapitalize="none" spellcheck="false">
   <p class="evnote">꼭 <b>네이버 아이디</b>를 적어 주세요. 카카오 아이디·다른 이메일·전화번호로는 쿠폰이 발급되지 않아요.</p>
   <label for="pphone">연락처 <b class="req">필수</b> <span class="opt2">${EV.giftRank||'TOP '+EV.top} 선물 연락용</span></label><input type="tel" id="pphone" name="phone" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="tel">
   <p class="evwarn">⚠️ <b>꼭 확인!</b> 쿠폰은 <b>모모씨네 네이버 스마트스토어 「소식 알림받기」</b>를 켜 둔 아이디에만 발급돼요.<br>카카오톡 등으로 들어오셨다면 지금 스토어에서 <b>알림받기</b>를 눌러 주세요.${EV.store?` <a href="${EV.store}" target="_blank" rel="noopener">스마트스토어 알림받기 하러 가기 →</a>`:' (네이버에서 「모모씨네」 스토어 검색 → 알림받기)'}</p>

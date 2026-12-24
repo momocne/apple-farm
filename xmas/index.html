@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="모모씨네 사과농사 한 판 — 3분 사과농사 게임">
-</head><body><script>window.EV={"id": "xmas", "title": "🎄 크리스마스 에디션", "end": "2026-12-26T00:00:00+09:00", "endText": "12월 25일(목) 밤 12시까지", "top": 10, "coupon": "20% 할인 쿠폰", "couponNote": "전 상품 사용 · 최대 12,000원 할인 · 12/27(일)까지 사용", "topGift": "산타 선물 발송 🎁 (배송 정보는 따로 연락드려요)", "store": "", "story": "메리 크리스마스! 보은 모모씨네 과원에서 따뜻한 연말 보내세요 🍎<br>쿠폰은 스마트스토어 「알림받기」를 해 둔 네이버 아이디로 개별 발급돼요."}</script><title>🎄 사과농사 한 판 크리스마스 에디션</title>
+</head><body><script>window.EV={"id": "xmas", "title": "🎄 크리스마스 에디션", "end": "2026-12-26T00:00:00+09:00", "endText": "12월 25일(목) 밤 12시까지", "top": 10, "coupon": "20% 할인 쿠폰", "couponNote": "전 상품 사용 · 최대 12,000원 할인 · 12/27(일)까지 사용", "topGift": "산타 선물 발송 🎁 (배송 정보는 따로 연락드려요)", "store": "", "story": "한 해 동안 모모씨네를 아껴 주셔서 감사합니다. 보은 과원에서 따뜻한 성탄 인사 드려요 🍎<br>쿠폰은 스마트스토어 「알림받기」를 해 둔 네이버 아이디로 개별 발급돼요.", "img": "card.jpg"}</script><title>🎄 사과농사 한 판 크리스마스 에디션</title>
 <meta name="claude:search" content="모모씨네 팝업 부스용 사과 농사 미니게임. 품종을 고르고 비료 주기·적과 러시·돌려 따기 미니게임과 봄서리·서리꾼 선택을 지나 약 3분 만에 점수를 받는다. 도트 그래픽, 라벨 스타일 화면, 점수 코드와 점수판 올리기.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -607,7 +607,7 @@ function typeIn(el,text){clearInterval(tw);if(RM){el.textContent=text;return}let
 const dlg=who=>`<div class="dlg"><div class="face" data-face="${who}"></div><div><span class="nm ${who}">${CH[who].n}</span><p class="say"></p></div></div>`;
 function mountDlg(text){const f=panel.querySelector('[data-face]:not(.done)');if(f){f.appendChild(portrait(f.dataset.face));f.classList.add('done')}const s=[...panel.querySelectorAll('.say')].pop();if(s)typeIn(s,text)}
 const rc=lines=>`<div class="rc">${lines.filter(Boolean).map((l,i)=>`<div class="rl ${l[2]||''}" style="animation-delay:${i*.3}s"><span>${l[0]}</span><b>${l[1]}</b></div>`).join('')}</div>`;
-const story=(img,text,lbl)=>`<div class="story">${img?`<img src="${IMG[img]}" alt="모모씨네 사진">`:''}<span class="lbl">${lbl||'모모씨네 진짜 이야기'}</span><p>${text}</p></div>`;
+const story=(img,text,lbl)=>`<div class="story">${img?`<img src="${/[./]/.test(img)?img:IMG[img]}" alt="모모씨네 사진">`:''}<span class="lbl">${lbl||'모모씨네 진짜 이야기'}</span><p>${text}</p></div>`;
 const due=()=>{const v=VAR[G.v];return(G.done.w1?0:v.cost[1])+(G.done.w3?0:v.cost[2]+v.cost[3])};
 const spare=()=>G.bal-due();
 const budget=()=>{const d=due(),sp=spare();return`<div class="budget"><span>통장 <b>${man(G.bal)}</b></span><span>앞으로 낼 작업비 <b>약 ${man(d)}</b></span><span class="${sp<1e6?'low':''}">쓸 수 있는 돈 <b>${man(sp)}</b></span><small>수확 인건비는 일손 사정에 따라 −10~+15% 달라져요</small></div>`};
@@ -908,7 +908,7 @@ function rResult(){const v=VAR[G.v];setScene({season:'winter',fx:'night',crates:
   <button class="btn" data-a="retry">한 번 더 도전</button></div>
  <p class="codeline">기록 번호 ${code}</p>
  ${dlg('momo')}
- ${EV?story('village',EV.story,'🎅 모모씨네 크리스마스 인사'):story('village','모모씨네 사과와 싱그러운 고흥 유자를 배합한 사과유자차!<br>부스에서 시음하시며, 한 판 더?','모모씨네 오늘 부스는?')}`;
+ ${EV?story(EV.img||'village',EV.story,'🎅 모모씨네 크리스마스 인사'):story('village','모모씨네 사과와 싱그러운 고흥 유자를 배합한 사과유자차!<br>부스에서 시음하시며, 한 판 더?','모모씨네 오늘 부스는?')}`;
  mountDlg(`수고했어요, ${G.name}님! 한 번 더 하면 더 잘할 거예요.`);if(!document.getElementById('reveal'))reveal(tier);if(EV)loadBoard();
  const go=$('#subgo');if(go){const base=`${CFG.board}?name=${encodeURIComponent(G.name)}&org=${encodeURIComponent(G.org||'')}&score=${Math.round(G.final)}&hand=${hand}&code=${encodeURIComponent(code)}`;
   const nidOf=()=>{const n=$('#pnid');return n?n.value.trim().replace(/@naver\.com$/i,'').replace(/[^0-9A-Za-z_.\-]/g,''):''};
@@ -943,7 +943,7 @@ function rClosed(){setScene({season:'winter',fx:'night',crates:0,mats:false,tree
  <div class="mboard" id="mboard"><b>🏆 최종 TOP ${EV.top}</b><ol><li>불러오는 중…</li></ol></div>
  <p class="hint" style="margin:8px 0 12px">TOP ${EV.top} 분들께는 남겨 주신 연락처로 산타 선물 안내를 드려요. 완주 쿠폰은 알림받기한 네이버 아이디로 개별 발급돼요.</p>
  <div class="stack"><a class="btn k" href="${CFG.kakao}" target="_blank" rel="noopener" style="text-decoration:none">모모씨네 카카오톡 채널 추가</a></div>
- ${dlg('momo')}`;mountDlg('메리 크리스마스! 다음 이벤트에서 또 만나요.');loadBoard()}
+ ${EV.img?story(EV.img,'참여해 주신 모든 분, 따뜻한 성탄절 보내세요 🎄','🎅 모모씨네 크리스마스 인사'):dlg('momo')}`;if(!EV.img)mountDlg('메리 크리스마스! 다음 이벤트에서 또 만나요.');loadBoard()}
 
 function act(a,v){
  if(a=='start'){if(evOver()){render();return}G.name=(G.name||'').trim();G.org=(G.org||'').trim();if(!G.name){const m=$('#tmsg');if(m)m.textContent='이름이나 닉네임을 적어 주세요!';$('#pname').focus();sfx('sad');return}G.screen='variety'}

@@ -978,13 +978,13 @@ function rBoard(){setScene({season:'winter',fx:'night',crates:0,mats:false,treeF
  <div class="stack">${G.final!=null?'<button class="btn go" data-a="retry">한 번 더 도전</button>':'<button class="btn go" data-a="home">🎮 게임 하러 가기</button>'}
   <a class="btn k" href="${CFG.kakao}" target="_blank" rel="noopener" style="text-decoration:none">모모씨네 카카오톡 채널 추가</a></div>
  ${story(EV.img||'village',EV.story,'모모씨네 크리스마스 인사')}`;BD.first=true;BD.seen=null;bdPoll(true)}
-const BD={t:null,seen:null,first:true};
+const BD={t:null,seen:null,first:true,done:new Set()};
 function bdPoll(live){clearTimeout(BD.t);if(!CFG.board)return;const cb='__bd'+Date.now(),sc=document.createElement('script');
  window[cb]=d=>{delete window[cb];sc.remove();if(!$('#bdtop')||!d||!d.top)return;bdDraw(d,live);
   if(live&&G.screen=='board')BD.t=setTimeout(()=>{if(G.screen=='board'&&!document.hidden)bdPoll(true);else if(G.screen=='board')BD.t=setTimeout(()=>bdPoll(true),5000)},20000)};
  sc.src=`${CFG.board}?api=top${evQ()}&callback=${cb}&_=${Date.now()}`;sc.onerror=()=>{sc.remove();if(live&&G.screen=='board')BD.t=setTimeout(()=>bdPoll(true),20000)};document.body.appendChild(sc)}
 function bdDraw(d,live){const ol=$('#bdtop'),N=EV.top,key=r=>r.name+'|'+r.score+'|'+r.t,c=$('#bdcnt');if(c)c.textContent=(d.count||0).toLocaleString('ko-KR');
- const prev=BD.seen;BD.seen=new Set((d.recent||[]).map(key));const fresh=prev?(d.recent||[]).filter(r=>!prev.has(key)):[];
+ const all=(d.recent||[]).concat(d.top||[]);const first=!BD.seen;if(first)BD.seen=new Set();const fresh=first?[]:all.filter(r=>!BD.seen.has(key(r))&&!BD.done.has(key(r)));all.forEach(r=>BD.seen.add(key(r)));
  const mine=r=>G.final&&r.name===G.name&&Math.abs(r.score-Math.round(G.final))<2;let myRank=0;ol.textContent='';
  for(let i=0;i<N;i++){const r=d.top[i],li=document.createElement('li');li.className='r'+(i+1)+(r?'':' wait');
   const rk=document.createElement('span');rk.className='rk';rk.textContent=i==0?'👑':i==1?'🥈':i==2?'🥉':String(i+1);
@@ -995,7 +995,7 @@ function bdDraw(d,live){const ol=$('#bdtop'),N=EV.top,key=r=>r.name+'|'+r.score+
  if(!live)return;
  if(BD.first){BD.first=false;if(G.final&&!G.broke){if(myRank)bdCelebrate(myRank==1?'👑 1등 등극!':`🎁 ${myRank}위! 선물 순위 진입`,`${G.name}님 ${man(Math.round(G.final))}`,true);
   else bdToast('아쉽게 TOP '+N+' 밖이에요 · 한 번 더 도전해 보세요!')}}
- else if(fresh.length){const r=fresh.sort((a,b)=>b.score-a.score)[0],rank=d.top.findIndex(t=>key(t)==key(r))+1;if(rank&&rank<=N)bdCelebrate(rank==1?'👑 새로운 1등!':`🎁 TOP ${N} 진입! ${rank}위`,`${r.name}님 ${man(r.score)} · ${rank}위`,rank<=3)}}
+ else if(fresh.length){fresh.forEach(f=>BD.done.add(key(f)));const r=fresh.sort((a,b)=>b.score-a.score)[0],rank=d.top.findIndex(t=>key(t)==key(r))+1;if(rank&&rank<=N)bdCelebrate(rank==1?'👑 새로운 1등!':`🎁 TOP ${N} 진입! ${rank}위`,`${r.name}님 ${man(r.score)} · ${rank}위`,rank<=3)}}
 function bdCelebrate(t,sub,big){let f=$('#bdflash');if(!f){f=document.createElement('div');f.id='bdflash';f.className='bdflash';document.body.appendChild(f)}
  f.textContent='';const a=document.createElement('div');a.className='in';a.textContent=t;const b=document.createElement('small');b.textContent=sub;a.appendChild(b);f.appendChild(a);
  f.classList.remove('on');void f.offsetWidth;f.classList.add('on');f.onclick=()=>f.classList.remove('on');try{sfx('fan');if(big)setTimeout(()=>sfx('jingle'),1100)}catch(e){}
@@ -1043,5 +1043,5 @@ addEventListener('popstate',()=>{armed=false;if(G.screen=='title'||document.getE
  el.querySelector('#qYes').onclick=()=>{sfx('click');el.remove();if(MG){MG.run=false;MG.live=false;MG=null}document.getElementById('reveal')?.remove();G={...fresh(),name:G.name,org:G.org};lastCard='';SC.crates=0;SC.treeFilter='';render();scrollTo(0,0)}});
 }
 </script>
-<script src="xmas.js?v=1798107969"></script>
+<script src="xmas.js?v=1798110928"></script>
 </body></html>

@@ -165,6 +165,7 @@ summary{cursor:pointer;color:var(--mute)}
 .flow li span{display:block;font-size:12px;margin-top:3px;color:var(--ink)}
 .flow li span em{font-style:normal;color:var(--mute);margin-right:2px}.flow li.h i{background:#ffd24a;border:2px solid var(--ink)}
 .flow-note{font-size:13px;color:var(--mute);margin:0 0 12px}.flow-note i{display:inline-block;width:12px;height:12px;background:#ffd24a;border:2px solid var(--ink);border-radius:50%;vertical-align:-2px;margin-right:5px}
+.flow-note b{color:var(--ink);font-weight:400;font-family:"G11B",monospace}
 .demotag{position:absolute;left:6px;bottom:6px;background:var(--ink);color:#ffd24a;font:13px/1.6 'G11B',monospace;padding:0 7px;pointer-events:none}
 .mghow{display:grid;gap:6px;text-align:center;margin:0 0 8px}.mghow b{font:19px/1.35 'G11B',monospace}.mghow span{color:var(--mute)}
 .mgo span{display:block}
@@ -625,11 +626,11 @@ function render(){const s=G.screen;titleMode=s=='title';if(MG&&MG.chak&&G.screen
  const key=s+'|'+G.si+'|'+G.phase;if(key!==lastKey){lastKey=key;panel.scrollTop=0;if(scrollY>0)scrollTo({top:0,behavior:RM?'auto':'smooth'})}}
 function rTitle(){if(evOver())return rClosed();$('#hMon').textContent='시작';$('#hWho').textContent='';$('#hBal').textContent=fmt(C.start)+'원';
  panel.innerHTML=`<h1 class="logo">모모씨네<br><em>사과농사 한 판</em></h1>
- <p class="lead">1년 동안 사과 농사를 지어<br><b>돈을 가장 많이 남기면</b> 이겨요!</p>
+ <p class="lead">${EV?'경쟁은 잠깐 내려놓고,<br><b>파산하지 않고 무사히 한 해</b> 넘겨 봐요!':'1년 동안 사과 농사를 지어<br><b>돈을 가장 많이 남기면</b> 이겨요!'}</p>
  ${EV?`<div class="evbox"><b class="evt">${EV.title}</b><ul><li><i>🎟</i><span><b>완주만 해도</b> 네이버 스마트스토어 <b>${EV.coupon}</b><small>${EV.couponNote}</small></span></li><li><i>🎅</i><span><b>최종 TOP ${EV.top}</b> ${EV.topGift}</span></li></ul><p class="evd">⏰ ${EV.endText}</p></div>`:''}
  <p class="flow-cap">🗓 이런 순서로 1년이 흘러가요</p>
  <ol class="flow" aria-label="게임 진행 순서">${[['🍎','품종'],['🌱','비료',1],['❄️','서리'],['✂️','적과',1],['🐛','병해'],['🌙','서리꾼'],['🧺','수확',1],['💰','점수']].map(([i,t,h],k)=>`<li class="${h?'h':''}"><i aria-hidden="true">${i}</i><span><em>${k+1}</em>${t}</span></li>`).join('')}</ol>
- <p class="flow-note"><i></i>노란 동그라미는 직접 하는 미니게임 · 아래 「한 판 시작」을 누르면 순서대로 진행돼요</p>
+ <p class="flow-note"><i></i><span><b>노란 동그라미는 직접 하는 미니게임!</b> 손맛대로 수확이 늘어나는 기회예요 · 「한 판 시작」을 누르면 순서대로 진행돼요</span></p>
  <label for="pname">이름 또는 닉네임 <b class="req">필수</b></label><input type="text" id="pname" maxlength="8" placeholder="예: 김동현, 사과왕" value="${esc(G.name)}" autocomplete="off">
  <label for="porg" style="margin-top:8px">소속·동네 <span class="opt2">선택</span></label><input type="text" id="porg" maxlength="10" placeholder="예: 보은군청, 산외면, 보은고" value="${esc(G.org)}" autocomplete="off">
  <p class="hint" style="margin:4px 0 12px">점수판에 ${EV?'닉네임':'이름'}과 소속이 함께 올라가요. 꼭 실명이 아니어도 돼요.</p><p class="msg" id="tmsg"></p>
